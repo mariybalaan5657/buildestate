@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,73 +7,234 @@
 <meta name="theme-color" content="#101b17">
 <title>BuildEstate | Find Your Place</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f7f5;color:#18231e}header{background:#101b17;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.logo{font-size:25px;font-weight:bold;color:#d9b76b}.logo span{color:white}nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}.hero{padding:65px 7%;background:linear-gradient(90deg,#101b17ed,#101b1770),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600') center/cover;color:white}.hero h1{font-size:clamp(32px,5vw,55px);max-width:650px;margin:0 0 15px}.hero p{font-size:17px;color:#eee}.search{background:white;padding:15px;border-radius:12px;display:flex;gap:10px;max-width:750px;flex-wrap:wrap;margin-top:25px}.search input,.search select{padding:13px;border:1px solid #ddd;border-radius:7px;flex:1;min-width:130px}.btn{background:#c6a45b;color:#101b17;padding:13px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}.section{padding:45px 7%}.section h2{font-size:29px}.muted{color:#718078}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.filters button{padding:10px 17px;border:1px solid #c6a45b;border-radius:25px;background:white;cursor:pointer}.filters button.active{background:#101b17;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 4px 18px #0000000c}.card img{width:100%;height:190px;object-fit:cover}.info{padding:17px}.price{font-size:22px;font-weight:bold;color:#a47d32}.tag{font-size:12px;color:#8b6a2d;background:#f6edda;padding:6px 10px;border-radius:20px}.info h3{margin:13px 0 7px}.details{color:#68756e;font-size:14px}.contact{display:inline-block;margin-top:15px;text-decoration:none;background:#101b17;color:white;padding:11px 15px;border-radius:6px;font-size:13px}.about{background:#101b17;color:white;padding:40px 7%;text-align:center}.about p{color:#d2d9d4;line-height:1.7}footer{padding:22px;text-align:center;background:#0a120e;color:#c9d0ca;font-size:13px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f2;color:#17231e}
+header{background:#101b17;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#d9b76b}
+nav a{color:white;text-decoration:none;margin:0 10px}
+button{cursor:pointer;border:0;border-radius:7px;padding:12px 18px;font-weight:bold}
+.primary{background:#c6a45b;color:#101b17}
+.hero{padding:75px 7%;background:linear-gradient(90deg,#101b17ed,#101b1770),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85') center/cover;color:white}
+.hero h1{font-size:clamp(32px,5vw,55px);max-width:650px}
+.hero p{font-size:18px}
+.search{background:white;padding:18px;border-radius:12px;display:flex;gap:10px;max-width:850px;flex-wrap:wrap}
+input,select,textarea{padding:13px;border:1px solid #ddd;border-radius:7px;flex:1;min-width:130px;font:inherit}
+section{padding:45px 7%}
+h2{font-size:29px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 4px 18px #00000012}
+.card img{width:100%;height:190px;object-fit:cover}
+.info{padding:17px}
+.price{font-size:22px;font-weight:bold;color:#a47d32}
+.tag{display:inline-block;background:#f5ebd5;padding:6px 10px;border-radius:20px;font-size:12px}
+.info p{color:#68756e}
+.card button{margin:5px 4px 5px 0}
+.stats{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;background:#101b17;color:white;text-align:center;padding:30px}
+.stats strong{font-size:27px;color:#d9b76b}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;overflow:auto;padding:20px}
+.modalbox{background:white;max-width:550px;margin:35px auto;padding:25px;border-radius:14px}
+.modalbox input,.modalbox select,.modalbox textarea{width:100%;margin:7px 0}
+.close{float:right;background:#eee}
+footer{background:#101b17;color:#ddd;text-align:center;padding:30px}
+footer a{color:#d9b76b}
+@media(max-width:600px){header{justify-content:center}nav{width:100%;text-align:center}nav a{margin:5px;font-size:13px}.hero{padding:45px 6%}.search input,.search select{width:100%}}
 </style>
 </head>
 <body>
-<header><div class="logo">B<span>UILDESTATE.</span></div><nav><a href="#home">Home</a><a href="#properties">Properties</a><a href="#about">About</a></nav></header>
+
+<header>
+<div class="logo">⌂ BUILDESTATE.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#properties">Properties</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="primary" onclick="openAdd()">+ Add Property</button>
+</header>
+
 <section class="hero" id="home">
-<h1>Find the Right Place to Build Your Future.</h1> 
-<p>Discover lands, houses and properties with BuildEstate.</p>
-<div class="search"><select id="district">
-  <option value="all">All Tamil Nadu Districts</option>
-  <option>Chennai</option>
-  <option>Chengalpattu</option>
-  <option>Kancheepuram</option>
-  <option>Tiruvallur</option>
-  <option>Coimbatore</option>
-  <option>Madurai</option>
-  <option>Salem</option>
-  <option>Namakkal</option>
-  <option>Erode</option>
-  <option>Tiruppur</option>
-  <option>Vellore</option>
-  <option>Trichy</option>
-  <option>Tirunelveli</option>
-<option>Ariyalur</option>
-<option>Cuddalore</option>
-<option>Dharmapuri</option>
-<option>Dindigul</option>
-<option>Kallakurichi</option>
-<option>Kanniyakumari</option>
-<option>Karur</option>
-<option>Krishnagiri</option>
-<option>Mayiladuthurai</option>
-<option>Nagapattinam</option>
-<option>Nilgiris</option>
-<option>Perambalur</option>
-<option>Pudukkottai</option>
-<option>Ramanathapuram</option>
-<option>Ranipet</option>
-<option>Sivaganga</option>
-<option>Tenkasi</option>
-<option>Thanjavur</option>
-<option>Theni</option>
-<option>Thoothukudi</option>
-<option>Tirupathur</option>
-<option>Tiruvannamalai</option>
-<option>Tiruvarur</option>
-<option>Viluppuram</option>
-<option>Virudhunagar</option></select><input id="search" placeholder="Search location or property"><select id="type"><option value="all">All Properties</option><option value="House">Houses</option><option value="Land">Land</option></select><button class="btn" onclick="filter()">Search</button></div>
+<h1>Find the Right Place to Build Your Future.</h1>
+<p>Discover premium lands, beautiful houses and properties with BuildEstate.</p>
+<div class="search">
+<input id="keyword" placeholder="Search properties or location">
+<select id="district">
+<option value="">All Tamil Nadu Districts</option>
+<option>Chennai</option><option>Coimbatore</option>
+<option>Madurai</option><option>Salem</option>
+<option>Trichy</option><option>Chengalpattu</option>
+<option>Kanchipuram</option><option>Tiruvallur</option>
+<option>Erode</option><option>Vellore</option>
+<option>Tirunelveli</option><option>Thanjavur</option>
+<option>Dindigul</option><option>Namakkal</option>
+</select>
+<select id="type">
+<option value="">All Property Types</option>
+<option>House</option><option>Land</option><option>Apartment</option>
+</select>
+<button class="primary" onclick="render()">Search</button>
+</div>
 </section>
-<section class="section" id="properties">
-<h2>Explore Properties</h2><p class="muted">Discover properties that match your needs.</p>
-<div class="filters"><button class="active" onclick="show('all',this)">All</button><button onclick="show('House',this)">Houses</button><button onclick="show('Land',this)">Land</button></div>
-<div class="grid" id="list"></div>
+
+<div class="stats">
+<div><strong>100%</strong><br>Property Focus</div>
+<div><strong>24/7</strong><br>Online Access</div>
+<div><strong>TN</strong><br>Tamil Nadu Listings</div>
+</div>
+
+<section id="properties">
+<h2>Explore Properties</h2>
+<p>Find your dream house, land or investment opportunity.</p>
+<div class="filters">
+<select id="sort" onchange="render()">
+<option value="">Sort Properties</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+<button class="primary" onclick="openAdd()">+ List Your Property</button>
+</div>
+<div class="grid" id="listings"></div>
 </section>
-<section class="about" id="about"><h2>About BuildEstate</h2><p>Your property discovery platform for finding land, houses and real estate opportunities.<br>Explore listings and connect with property owners.</p></section>
-<footer>© 2026 BuildEstate. All rights reserved.</footer>
+
+<section id="about">
+<h2>About BuildEstate</h2>
+<p>BuildEstate helps people discover houses, lands and real estate opportunities across Tamil Nadu. Our goal is to make property searching simple and convenient.</p>
+</section>
+
+<section id="contact">
+<h2>Contact BuildEstate</h2>
+<p>Email: <a href="mailto:buildestate.land@gmail.com">buildestate.land@gmail.com</a></p>
+<p>Find your dream property with us.</p>
+</section>
+
+<footer>
+<div class="logo">BUILDESTATE.</div>
+<p>Find Your Place. Build Your Future.</p>
+<p>© 2026 BuildEstate. All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="addModal">
+<div class="modalbox">
+<button class="close" onclick="closeAdd()">Close ✕</button>
+<h2>Add Your Property</h2>
+<form id="propertyForm">
+<input id="pname" placeholder="Property title" required>
+<select id="ptype" required>
+<option value="">Select Property Type</option>
+<option>House</option><option>Land</option><option>Apartment</option>
+</select>
+<select id="pdistrict" required>
+<option value="">Select District</option>
+<option>Chennai</option><option>Coimbatore</option>
+<option>Madurai</option><option>Salem</option>
+<option>Trichy</option><option>Chengalpattu</option>
+<option>Kanchipuram</option><option>Tiruvallur</option>
+<option>Erode</option><option>Vellore</option>
+</select>
+<input id="pprice" type="number" min="1" placeholder="Price in INR" required>
+<input id="pimage" type="url" placeholder="Property image URL (optional)">
+<input id="pphone" type="tel" placeholder="WhatsApp number with country code" required>
+<textarea id="pdescription" placeholder="Property description" required></textarea>
+<button class="primary" type="submit">Submit Property</button>
+</form>
+</div>
+</div>
+
+<div class="modal" id="detailModal">
+<div class="modalbox" id="detailContent"></div>
+</div>
+
 <script>
-const properties=[
-{type:'House',name:'Modern Family Villa',place:'Chennai',price:'₹85 Lakhs',detail:'3 Bedrooms • 2 Bathrooms',img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700'},
-{type:'Land',name:'Residential Plot',place:'Guduvanchery',price:'₹25 Lakhs',detail:'1200 sq.ft • Residential',img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700'},
-{type:'House',name:'Luxury Modern Home',place:'Coimbatore',price:'₹1.2 Crore',detail:'4 Bedrooms • 3 Bathrooms',img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700'},
-{type:'Land',name:'Premium Land Plot',place:'Urapakkam',price:'₹18 Lakhs',detail:'900 sq.ft • Residential',img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700'}
+const starter=[
+{title:"Luxury Modern Villa",type:"House",district:"Chennai",price:8500000,image:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",description:"Beautiful modern family villa.",phone:""},
+{title:"Premium Residential Land",type:"Land",district:"Coimbatore",price:2500000,image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800",description:"Residential land in a developing location.",phone:""},
+{title:"Modern Family Apartment",type:"Apartment",district:"Madurai",price:4500000,image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",description:"Comfortable modern apartment.",phone:""},
+{title:"Independent Family House",type:"House",district:"Salem",price:5500000,image:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800",description:"Spacious independent house.",phone:""}
 ];
-function render(items){document.getElementById('list').innerHTML=items.map(p=>'<article class="card"><img src="'+p.img+'" alt="Property"><div class="info"><span class="tag">'+p.type+'</span><h3>'+p.name+'</h3><div class="details">📍 '+p.place+'</div><p class="price">'+p.price+'</p><div class="details">'+p.detail+'</div><a class="contact" href="mailto:buildestate.land@gmail.com?subject=Property enquiry">Enquire Now</a></div></article>').join('')||'<p>No matching properties found.</p>'}
-function show(type,button){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));button.classList.add('active');render(type==='all'?properties:properties.filter(p=>p.type===type))}
-function filter(){let q=document.getElementById('search').value.toLowerCase();let t=document.getElementById('type').value;render(properties.filter(p=>(t==='all'||p.type===t)&&(p.place.toLowerCase().includes(q)||p.name.toLowerCase().includes(q))))}
-render(properties);
+
+let properties=JSON.parse(localStorage.getItem("buildestate_properties")||"null")||starter;
+
+function save(){
+localStorage.setItem("buildestate_properties",JSON.stringify(properties));
+}
+
+function money(n){
+return "₹"+Number(n).toLocaleString("en-IN");
+}
+
+function render(){
+let q=document.getElementById("keyword").value.toLowerCase();
+let d=document.getElementById("district").value;
+let t=document.getElementById("type").value;
+let s=document.getElementById("sort").value;
+
+let items=properties.filter(p=>
+(p.title+" "+p.district+" "+p.description).toLowerCase().includes(q)&&
+(!d||p.district===d)&&(!t||p.type===t)
+);
+
+if(s==="low")items.sort((a,b)=>a.price-b.price);
+if(s==="high")items.sort((a,b)=>b.price-a.price);
+
+document.getElementById("listings").innerHTML=items.length?items.map((p,i)=>`
+<div class="card">
+<img src="${safe(p.image||"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800")}" alt="Property" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800'">
+<div class="info">
+<span class="tag">${safe(p.type)}</span>
+<h3>${safe(p.title)}</h3>
+<p>📍 ${safe(p.district)}, Tamil Nadu</p>
+<div class="price">${money(p.price)}</div>
+<p>${safe(p.description)}</p>
+<button class="primary" onclick="details(${properties.indexOf(p)})">View Details</button>
+</div>
+</div>`).join(""):'<p>No properties found. Try another search.</p>';
+}
+
+function safe(v){
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function openAdd(){
+document.getElementById("addModal").style.display="block";
+}
+function closeAdd(){
+document.getElementById("addModal").style.display="none";
+}
+
+document.getElementById("propertyForm").addEventListener("submit",function(e){
+e.preventDefault();
+properties.push({
+title:document.getElementById("pname").value,
+type:document.getElementById("ptype").value,
+district:document.getElementById("pdistrict").value,
+price:Number(document.getElementById("pprice").value),
+image:document.getElementById("pimage").value||"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+phone:document.getElementById("pphone").value,
+description:document.getElementById("pdescription").value
+});
+save();
+render();
+this.reset();
+closeAdd();
+alert("Property added successfully on this device!");
+});
+
+function details(i){
+let p=properties[i];
+document.getElementById("detailContent").innerHTML=`
+<button class="close" onclick="document.getElementById('detailModal').style.display='none'">Close ✕</button>
+<img src="${safe(p.image)}" style="width:100%;height:220px;object-fit:cover;border-radius:8px">
+<h2>${safe(p.title)}</h2>
+<p>${safe(p.type)} | ${safe(p.district)}, Tamil Nadu</p>
+<h2 class="price">${money(p.price)}</h2>
+<p>${safe(p.description)}</p>
+${p.phone?`<a href="https://wa.me/${encodeURIComponent(p.phone.replace(/\\D/g,''))}?text=${encodeURIComponent('I am interested in '+p.title)}" target="_blank"><button class="primary">Contact Seller on WhatsApp</button></a>`:'<p>Seller contact not available.</p>'}
+`;
+document.getElementById("detailModal").style.display="block";
+}
+
+render();
 </script>
 </body>
 </html>
