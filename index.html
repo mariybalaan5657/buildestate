@@ -136,6 +136,13 @@ footer a{color:#d9b76b}
 <input id="pimage" type="url" placeholder="Property image URL (optional)">
 <input id="pphone" type="tel" placeholder="WhatsApp number with country code" required>
 <textarea id="pdescription" placeholder="Property description" required></textarea>
+  
+<input id="plotSize" type="number" placeholder="Plot Size (sq.ft)">
+<input id="approval" type="text" placeholder="DTCP / CMDA Approval">
+<input id="patta" type="text" placeholder="Patta Details">
+<input id="roadWidth" type="text" placeholder="Road Width (feet)">
+<input id="mapLocation" type="url" placeholder="Google Maps Location URL">
+
 <button class="primary" type="submit">Submit Property</button>
 </form>
 </div>
@@ -211,7 +218,13 @@ district:document.getElementById("pdistrict").value,
 price:Number(document.getElementById("pprice").value),
 image:document.getElementById("pimage").value||"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
 phone:document.getElementById("pphone").value,
-description:document.getElementById("pdescription").value
+description:document.getElementById("pdescription").value,
+plotSize:document.getElementById("plotSize").value,
+approval:document.getElementById("approval").value,
+patta:document.getElementById("patta").value,
+roadWidth:document.getElementById("roadWidth").value,
+mapLocation:document.getElementById("mapLocation").value
+
 });
 save();
 render();
@@ -230,6 +243,14 @@ document.getElementById("detailContent").innerHTML=`
 <h2 class="price">${money(p.price)}</h2>
 <p>${safe(p.description)}</p>
 ${p.phone?`<a href="https://wa.me/${encodeURIComponent(p.phone.replace(/\\D/g,''))}?text=${encodeURIComponent('I am interested in '+p.title)}" target="_blank"><button class="primary">Contact Seller on WhatsApp</button></a>`:'<p>Seller contact not available.</p>'}
+<p><b>Plot Size:</b> ${safe(p.plotSize || "Not provided")} sq.ft</p>
+<p><b>DTCP / CMDA Approval:</b> ${safe(p.approval || "Not provided")}</p>
+<p><b>Patta Details:</b> ${safe(p.patta || "Not provided")}</p>
+<p><b>Road Width:</b> ${safe(p.roadWidth || "Not provided")} feet</p>
+
+${p.mapLocation && /^https?:\/\//i.test(p.mapLocation) ? `<p><a href="${safe(p.mapLocation)}" target="_blank" rel="noopener noreferrer">View Google Maps Location</a></p>` : ""}
+
+
 `;
 document.getElementById("detailModal").style.display="block";
 }
@@ -238,3 +259,4 @@ render();
 </script>
 </body>
 </html>
+
